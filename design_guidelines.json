@@ -1,0 +1,124 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "Naledi High Scheduler",
+      "tone": "Playful Productivity",
+      "archetype": "Soft & Pastel with Neo-Brutalist Structure",
+      "principles": [
+        "Clarity over Clutter: Timetables are complex; the UI must be zen.",
+        "Color is Logic: Use color to denote Grades and Subjects, not just for decoration.",
+        "Frictionless Flow: Drag, drop, click, done.",
+        "Accessible Joy: High contrast, readable fonts, but fun vibes."
+      ]
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Manrope, sans-serif",
+        "body": "IBM Plex Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h2": "text-3xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold",
+        "body_lg": "text-lg leading-relaxed",
+        "body": "text-base leading-relaxed",
+        "caption": "text-sm text-muted-foreground"
+      },
+      "imports": [
+        "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');"
+      ]
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "hsl(262, 83%, 58%)",
+          "foreground": "hsl(210, 40%, 98%)"
+        },
+        "secondary": {
+          "DEFAULT": "hsl(150, 100%, 35%)",
+          "foreground": "hsl(210, 40%, 98%)"
+        },
+        "accent": {
+          "DEFAULT": "hsl(36, 100%, 50%)",
+          "foreground": "hsl(210, 40%, 98%)"
+        },
+        "background": "hsl(210, 40%, 98%)",
+        "foreground": "hsl(222, 47%, 11%)",
+        "card": "hsl(0, 0%, 100%)",
+        "card_foreground": "hsl(222, 47%, 11%)",
+        "muted": "hsl(210, 40%, 96.1%)",
+        "muted_foreground": "hsl(215.4, 16.3%, 46.9%)",
+        "border": "hsl(214.3, 31.8%, 91.4%)"
+      },
+      "grade_colors": {
+        "grade_8": "bg-blue-100 text-blue-800 border-blue-200",
+        "grade_9": "bg-green-100 text-green-800 border-green-200",
+        "grade_10": "bg-yellow-100 text-yellow-800 border-yellow-200",
+        "grade_11": "bg-orange-100 text-orange-800 border-orange-200",
+        "grade_12": "bg-red-100 text-red-800 border-red-200"
+      }
+    },
+    "layout": {
+      "spacing": {
+        "container_padding": "p-6 md:p-8 lg:p-12",
+        "section_gap": "gap-8",
+        "component_gap": "gap-4"
+      },
+      "radius": {
+        "default": "0.75rem",
+        "button": "9999px",
+        "card": "1rem"
+      },
+      "shadows": {
+        "card": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "hover": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "neo": "4px 4px 0px 0px rgba(0,0,0,1)"
+      }
+    },
+    "components": {
+      "buttons": {
+        "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm hover:shadow-md transition-all duration-200 rounded-full px-6 py-2 font-medium",
+        "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-sm hover:shadow-md transition-all duration-200 rounded-full px-6 py-2 font-medium",
+        "outline": "border-2 border-primary text-primary hover:bg-primary/10 transition-all duration-200 rounded-full px-6 py-2 font-medium",
+        "ghost": "hover:bg-accent/10 hover:text-accent transition-colors rounded-md px-4 py-2"
+      },
+      "cards": {
+        "default": "bg-card text-card-foreground rounded-2xl border border-border/50 shadow-sm hover:shadow-md transition-all duration-300",
+        "interactive": "bg-card text-card-foreground rounded-2xl border border-border/50 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+      },
+      "inputs": {
+        "default": "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+      }
+    },
+    "assets": {
+      "images": {
+        "login_hero": "https://images.pexels.com/photos/10127243/pexels-photo-10127243.jpeg",
+        "dashboard_welcome": "https://images.pexels.com/photos/8382220/pexels-photo-8382220.jpeg",
+        "logo_placeholder": "https://placehold.co/200x200/000000/FFFFFF?text=Naledi+HS"
+      },
+      "icons": {
+        "library": "lucide-react",
+        "preferred_icons": ["Calendar", "Users", "BookOpen", "GraduationCap", "Settings", "Printer", "Clock", "LayoutDashboard"]
+      }
+    }
+  },
+  "implementation_guide": {
+    "setup_steps": [
+      "Update tailwind.config.js with the new color palette and font families.",
+      "Update index.css with the @import for fonts and base styles.",
+      "Install lucide-react if not present.",
+      "Create a 'Layout' component that wraps the app with a sidebar/navbar structure."
+    ],
+    "timetable_logic": {
+      "grid_structure": "CSS Grid with 6 columns (Time + Mon-Fri) and rows for each period.",
+      "conflict_resolution": "Visual warning (red border/background) if a teacher is double-booked.",
+      "print_styles": "@media print { .no-print { display: none; } body { background: white; color: black; } }"
+    },
+    "universal_rules": [
+      "Use 'data-testid' on all interactive elements.",
+      "Ensure all forms have validation (Shadcn Form + Zod).",
+      "Mobile responsiveness is key: Timetables should scroll horizontally on mobile, not squash."
+    ]
+  }
+}
